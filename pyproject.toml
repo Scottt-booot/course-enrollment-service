@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-enrollment-service"
+version = "0.1.0"
+description = "A Python and SQLite reference implementation for transactional course enrollment"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+enrollment-init = "course_selection.init_db:main"
+enrollment-server = "course_selection.server:main"
+enrollment-client = "course_selection.client:main"
+
+[tool.setuptools.packages.find]
+include = ["course_selection"]
+
+[tool.setuptools.package-data]
+course_selection = ["sql/*.sql"]
